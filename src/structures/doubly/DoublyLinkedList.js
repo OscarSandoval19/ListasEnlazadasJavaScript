@@ -113,51 +113,53 @@ class DoublyLinkedList {
 	      this.tail = temp;
 	    }
 
-  removeDuplicates() {
-    throw new Error(
-      "TODO RETO: Implementar removeDuplicates() en DoublyLinkedList."
-    );
-  }
+		removeDuplicates() {
+		    if (this._size <= 1) return;
+		    let current = this.head;
+		    while (current !== null) {
+		      let runner = current.next;
+		      while (runner !== null) {
+		        if (this._isSameValue(current.value, runner.value)) {
+		          let toRemove = runner;
+		          runner = runner.next;
+		          if (toRemove.next !== null) toRemove.next.previous = toRemove.previous;
+		          else this.tail = toRemove.previous;
+		          if (toRemove.previous !== null) toRemove.previous.next = toRemove.next;
+		          this._size--;
+		        } else {
+		          runner = runner.next;
+		        }
+		      }
+		      current = current.next;
+		    }
+		  }
 
-  size() {
-    return this._size;
-  }
+		  size() { return this._size; }
+		  isEmpty() { return this._size === 0; }
 
-  isEmpty() {
-    return this._size === 0;
-  }
+		  toForwardString() {
+		    let out = "[";
+		    let current = this.head;
+		    while (current !== null) {
+		      out += String(current.value);
+		      if (current.next !== null) out += ", ";
+		      current = current.next;
+		    }
+		    return out + "]";
+		  }
 
-  toForwardString() {
-    let out = "[";
-    let current = this.head;
-    while (current !== null) {
-      out += String(current.value);
-      if (current.next !== null) {
-        out += ", ";
-      }
-      current = current.next;
-    }
-    out += "]";
-    return out;
-  }
+		  toBackwardString() {
+		    let out = "[";
+		    let current = this.tail;
+		    while (current !== null) {
+		      out += String(current.value);
+		      if (current.previous !== null) out += ", ";
+		      current = current.previous;
+		    }
+		    return out + "]";
+		  }
 
-  toBackwardString() {
-    let out = "[";
-    let current = this.tail;
-    while (current !== null) {
-      out += String(current.value);
-      if (current.previous !== null) {
-        out += ", ";
-      }
-      current = current.previous;
-    }
-    out += "]";
-    return out;
-  }
+		  _isSameValue(left, right) { return left === right; }
+		}
 
-  _isSameValue(left, right) {
-    return left === right;
-  }
-}
-
-module.exports = DoublyLinkedList;
+		module.exports = DoublyLinkedList;

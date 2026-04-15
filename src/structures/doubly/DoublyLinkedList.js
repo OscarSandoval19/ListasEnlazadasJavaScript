@@ -86,9 +86,13 @@ class DoublyLinkedList {
       return count;
     }
 
-  clean() {
-    throw new Error("TODO RETO: Implementar clean() en DoublyLinkedList.");
-  }
+	clean() {
+	    const previousSize = this._size;
+	    this.head = null;
+	    this.tail = null;
+	    this._size = 0;
+	    return previousSize;
+	  }
 
   reverseInPlace() {
     throw new Error(

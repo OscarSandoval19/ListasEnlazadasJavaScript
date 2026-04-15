@@ -53,27 +53,70 @@ class SinglyLinkedList {
     return false;
   }
 
+  // Retos
+
   countOccurrences(value) {
-    throw new Error(
-      "TODO RETO: Implementar countOccurrences(value) en SinglyLinkedList."
-    );
+    let count = 0;
+    let current = this.head;
+    while (current !== null) {
+      if (this._isSameValue(current.value, value)) {
+        count++;
+      }
+      current = current.next;
+    }
+    return count;
   }
 
   clean() {
-    throw new Error("TODO RETO: Implementar clean() en SinglyLinkedList.");
+    const previousSize = this._size;
+    this.head = null;
+    this.tail = null;
+    this._size = 0;
+    return previousSize; 
   }
 
   reverseInPlace() {
-    throw new Error(
-      "TODO RETO: Implementar reverseInPlace() en SinglyLinkedList."
-    );
+    if (this._size <= 1) return;
+
+    let prev = null;
+    let current = this.head;
+    let next = null;
+    
+    this.tail = this.head;
+
+    while (current !== null) {
+      next = current.next;  
+      current.next = prev;  
+      prev = current;       
+      current = next;       
+    }
+    
+    this.head = prev; 
   }
 
   removeDuplicates() {
-    throw new Error(
-      "TODO RETO: Implementar removeDuplicates() en SinglyLinkedList."
-    );
+    if (this._size <= 1) return;
+
+    let current = this.head;
+    while (current !== null) {
+      let runner = current;
+    
+      while (runner.next !== null) {
+        if (this._isSameValue(current.value, runner.next.value)) {
+          
+          if (runner.next === this.tail) {
+            this.tail = runner;
+          }
+          runner.next = runner.next.next;
+          this._size--;
+        } else {
+          runner = runner.next;
+        }
+      }
+      current = current.next;
+    }
   }
+
 
   size() {
     return this._size;
